@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Productivity Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232d6a4f'/><text x='8' y='23' font-size='18' fill='white'>P</text></svg>">
+</head>
+<body>
+<div class="app" id="app" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">P</div>
+      <div>
+        <div class="logo-text">Productivity Hub</div>
+        <div class="logo-sub">My personal dashboard</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Principal</div>
+        <div class="nav-item active" data-page="dashboard"><span class="nav-icon">⊞</span>Dashboard</div>
+        <div class="nav-item" data-page="projets"><span class="nav-icon">◈</span>Projets<span class="nav-badge" id="badge-projets">3</span></div>
+        <div class="nav-item" data-page="objectifs"><span class="nav-icon">◎</span>Objectifs</div>
+        <div class="nav-item" data-page="taches"><span class="nav-icon">✓</span>Tâches<span class="nav-badge" id="badge-taches">7</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Apprentissage</div>
+        <div class="nav-item" data-page="livres"><span class="nav-icon">☷</span>Livres</div>
+        <div class="nav-item" data-page="videos"><span class="nav-icon">▷</span>Vidéos</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Habitudes</div>
+        <div class="nav-item" data-page="routine"><span class="nav-icon">◷</span>Daily Routine</div>
+        <div class="nav-item" data-page="notes"><span class="nav-icon">✎</span>Notes & Journal</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Mes Outils</div>
+        <div class="nav-item" data-page="platforms"><span class="nav-icon">🌐</span>Mes Plateformes</div>
+        <div class="nav-item" data-page="budget"><span class="nav-icon">💶</span>Budget Mensuel</div>
+        <div class="nav-item" data-page="activite"><span class="nav-icon">⏱</span>Journal d'Activité</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Analyse</div>
+        <div class="nav-item" data-page="avancement"><span class="nav-icon">↗</span>Avancement</div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <!-- Sync status indicator -->
+      <div id="sync-indicator"
+        onclick="showSyncSettings()"
+        style="display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;margin-bottom:10px;transition:.15s;border:1px solid var(--border)"
+        onmouseenter="this.style.background='var(--surface2)'"
+        onmouseleave="this.style.background='transparent'"
+        title="Configurer la synchronisation cloud">
+        <span style="font-size:14px">☁</span>
+        <span style="font-size:11px;font-weight:600;color:var(--text3)">Cloud sync</span>
+      </div>
+      <!-- Profile -->
+      <div class="profile-card">
+        <div class="avatar" id="sidebar-avatar">A</div>
+        <div style="flex:1">
+          <div class="profile-name" id="sidebar-username">Utilisateur</div>
+          <div class="profile-role" style="cursor:pointer;color:var(--text3)" onclick="showPasswordSettings()">🔒 Sécurité · Déconnexion</div>
+        </div>
+        <div class="dark-toggle" id="darkToggle" title="Mode sombre"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="header">
+      <button class="btn-icon hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <div class="header-title" id="pageTitle">Dashboard <span>/ Vue globale</span></div>
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="text" placeholder="Rechercher…" id="searchInput" autocomplete="off">
+      </div>
+      <div class="header-actions" style="display:flex;align-items:center;gap:8px">
+        <!-- Cloud sync button in header -->
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:5px" onclick="showSyncSettings()" title="Synchronisation cloud">
+          ☁ <span id="header-sync-text" style="font-size:11px">Sync</span>
+        </button>
+        <button class="btn btn-primary" id="addBtn">+ Ajouter</button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+      <div class="page active" id="page-dashboard"></div>
+      <div class="page" id="page-projets"></div>
+      <div class="page" id="page-objectifs"></div>
+      <div class="page" id="page-taches"></div>
+      <div class="page" id="page-livres"></div>
+      <div class="page" id="page-videos"></div>
+      <div class="page" id="page-routine"></div>
+      <div class="page" id="page-notes"></div>
+      <div class="page" id="page-platforms"></div>
+      <div class="page" id="page-budget"></div>
+      <div class="page" id="page-activite"></div>
+      <div class="page" id="page-avancement"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Ajouter</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Chart.js for camembert/donut charts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<!-- Scripts — order matters -->
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/projets.js"></script>
+<script src="js/pages/objectifs.js"></script>
+<script src="js/pages/taches.js"></script>
+<script src="js/pages/livres.js"></script>
+<script src="js/pages/videos.js"></script>
+<script src="js/pages/routine.js"></script>
+<script src="js/pages/notes.js"></script>
+<script src="js/pages/platforms.js"></script>
+<script src="js/pages/budget.js"></script>
+<script src="js/pages/activite.js"></script>
+<script src="js/pages/avancement.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pomodoro.js"></script>
+</body>
+</html>
